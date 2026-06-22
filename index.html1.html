@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)file:///C:/Users/rozaq/Downloads/vesna.html -->
+<html lang="uk"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VESNA — Авторська флористика. Квіти, що говорять.</title>
+<meta name="description" content="VESNA — преміальна флористична студія. Авторські букети, доставка квітів, весільна флористика та квіткова підписка. Створюємо емоції, а не просто букети.">
+
+<!-- Google Fonts: Fraunces (display, з характером і варіативною вагою для квіткової естетики), Inter (body, нейтральний і чіткий), Cormorant Italic (для цитат у відгуках) -->
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./index.html1_files/css2" rel="stylesheet">
+
+<style>
+/* ============================================================
+   ROOT VARIABLES — токени дизайн-системи VESNA
+   Палітра: глибокий оливковий + пудровий рожевий + слонова кістка + бронзове золото
+   ============================================================ */
+:root{
+  --ivory: #FBF8F3;
+  --ivory-deep: #F3EEE4;
+  --olive: #2D3B2E;
+  --olive-deep: #1C2620;
+  --olive-soft: #44563F;
+  --blush: #E8C4C0;
+  --blush-deep: #D9A6A1;
+  --gold: #B8924A;
+  --gold-light: #D4B679;
+  --ink: #1F1A17;
+  --ink-soft: #5C5650;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-quote: 'Cormorant', serif;
+
+  --container: 1240px;
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 10px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,*::before,*::after{ box-sizing: border-box; }
+html{
+  scroll-behavior: smooth;
+}
+body{
+  margin:0;
+  font-family: var(--font-body);
+  background: var(--ivory);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font-family: inherit; cursor:pointer; border:none; background:none; }
+ul{ margin:0; padding:0; list-style:none; }
+h1,h2,h3,h4,p{ margin:0; }
+section{ position: relative; }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible keyboard focus for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+::selection{ background: var(--blush); color: var(--olive-deep); }
+
+/* Custom cursor for interactive elements (desktop only) */
+.cursor-dot{
+  position: fixed;
+  top:0; left:0;
+  width: 10px; height:10px;
+  border-radius:50%;
+  background: var(--gold);
+  pointer-events:none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width .25s var(--ease), height .25s var(--ease), background .25s var(--ease), opacity .2s;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+.cursor-dot.hovering{
+  width: 46px; height:46px;
+  background: var(--blush);
+}
+@media (hover:none), (pointer:coarse){
+  .cursor-dot{ display:none; }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar{ width:10px; }
+::-webkit-scrollbar-track{ background: var(--ivory); }
+::-webkit-scrollbar-thumb{ background: var(--blush-deep); border-radius:10px; }
+
+.container{
+  width:100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+@media (max-width: 640px){
+  .container{ padding: 0 20px; }
+}
+
+/* Eyebrow label style used across sections */
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.eyebrow::before{
+  content:'';
+  width: 28px; height:1px;
+  background: var(--gold);
+  display:inline-block;
+}
+
+.section-head{
+  max-width: 680px;
+  margin-bottom: 64px;
+}
+.section-head h2{
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.08;
+  color: var(--olive-deep);
+  letter-spacing: -0.01em;
+}
+.section-head p{
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 540px;
+}
+.section-head.center{
+  margin-left:auto; margin-right:auto;
+  text-align:center;
+}
+.section-head.center p{ margin-left:auto; margin-right:auto; }
+
+/* Reveal-on-scroll base classes (driven by IntersectionObserver in JS) */
+.reveal{
+  opacity:0;
+  transform: translateY(36px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+  will-change: opacity, transform;
+}
+.reveal.left{ transform: translateX(-46px); }
+.reveal.right{ transform: translateX(46px); }
+.reveal.in{
+  opacity:1;
+  transform: none;
+}
+.reveal-stagger > *{ transition-delay: calc(var(--i, 0) * 0.09s); }
+
+/* Glow utility */
+.glow{
+  box-shadow: 0 0 0 rgba(184,146,74,0);
+  transition: box-shadow .5s var(--ease-soft);
+}
+
+/* Glassmorphism utility */
+.glass{
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.6);
+}
+
+/* ============================================================
+   PETALS FIELD — плаваючі пелюстки квітів по всьому сайту
+   ============================================================ */
+.petals-field{
+  position: fixed;
+  inset:0;
+  pointer-events:none;
+  z-index: 5;
+  overflow: hidden;
+}
+.petal{
+  position:absolute;
+  top:-40px;
+  opacity: 0.75;
+  will-change: transform;
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes petal-fall{
+  0%{ transform: translateY(0) translateX(0) rotate(0deg); }
+  50%{ transform: translateY(52vh) translateX(40px) rotate(180deg); }
+  100%{ transform: translateY(108vh) translateX(-20px) rotate(360deg); }
+}
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+.site-header{
+  position: fixed;
+  top:0; left:0; right:0;
+  z-index: 100;
+  padding: 26px 0;
+  transition: padding .4s var(--ease-soft), background .4s var(--ease-soft), box-shadow .4s var(--ease-soft);
+}
+.site-header.scrolled{
+  padding: 14px 0;
+  background: rgba(251,248,243,0.82);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: 0 8px 30px rgba(45,59,46,0.07);
+}
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+}
+.logo{
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--olive-deep);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  transition: color .4s var(--ease-soft);
+}
+.logo svg{ width:26px; height:26px; }
+
+.nav-links{
+  display:flex;
+  gap:38px;
+  align-items:center;
+}
+.nav-links a{
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--olive-deep);
+  position:relative;
+  padding: 4px 0;
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:0; bottom:0;
+  width:0; height:1px;
+  background: var(--gold);
+  transition: width .35s var(--ease);
+}
+.nav-links a:hover::after{ width:100%; }
+
+.nav-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding: 11px 26px;
+  border-radius: 100px;
+  background: var(--olive-deep);
+  color: var(--ivory) !important;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow:hidden;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.nav-cta:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(45,59,46,0.3);
+}
+
+.nav-toggle{
+  display:none;
+  width: 44px; height:44px;
+  border-radius:50%;
+  background: rgba(45,59,46,0.06);
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:5px;
+}
+.nav-toggle span{
+  width:20px; height:1.5px;
+  background: var(--olive-deep);
+  transition: transform .3s var(--ease), opacity .3s var(--ease);
+}
+.nav-toggle.open span:nth-child(1){ transform: translateY(6.5px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2){ opacity:0; }
+.nav-toggle.open span:nth-child(3){ transform: translateY(-6.5px) rotate(-45deg); }
+
+@media (max-width: 880px){
+  .nav-links{
+    position: fixed;
+    top:0; right:-100%;
+    width: min(78vw, 340px);
+    height: 100vh;
+    background: var(--ivory);
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    gap: 30px;
+    padding: 0 44px;
+    transition: right .5s var(--ease);
+    box-shadow: -20px 0 60px rgba(0,0,0,0.1);
+    z-index: 90;
+  }
+  .nav-links.open{ right:0; }
+  .nav-links a{ font-size: 19px; }
+  .nav-links .nav-cta{ margin-top: 10px; }
+  .nav-toggle{ display:flex; }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position: relative;
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background: var(--olive-deep);
+}
+.hero-bg{
+  position:absolute;
+  inset:0;
+  z-index:1;
+}
+.hero-bg img{
+  width:100%; height:100%;
+  object-fit:cover;
+  transform: scale(1.08);
+  will-change: transform;
+}
+.hero-bg::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(28,38,32,0.55) 0%, rgba(28,38,32,0.35) 38%, rgba(28,38,32,0.88) 100%);
+}
+.hero-bg::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background: radial-gradient(circle at 75% 30%, rgba(184,146,74,0.25), transparent 55%);
+  z-index:2;
+}
+
+.hero-decor{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+}
+.hero-decor svg{
+  position:absolute;
+}
+.float-slow{ animation: float-rotate 14s ease-in-out infinite; }
+.float-med{ animation: float-rotate 9s ease-in-out infinite; }
+@keyframes float-rotate{
+  0%,100%{ transform: translateY(0) rotate(0deg); }
+  50%{ transform: translateY(-22px) rotate(8deg); }
+}
+
+.hero-content{
+  position:relative;
+  z-index:5;
+  width:100%;
+  padding-top: 90px;
+}
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  color: var(--blush);
+  font-size:13px;
+  letter-spacing:0.24em;
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom: 28px;
+  opacity:0;
+  animation: fade-up 1s var(--ease) 0.2s forwards;
+}
+.hero-eyebrow::before{
+  content:'';
+  width:34px; height:1px;
+  background: var(--gold-light);
+}
+.hero h1{
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ivory);
+  font-size: clamp(46px, 8vw, 96px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  max-width: 920px;
+  opacity:0;
+  animation: fade-up 1.1s var(--ease) 0.4s forwards;
+}
+.hero h1 em{
+  font-style: italic;
+  color: var(--blush);
+  font-weight: 400;
+}
+.hero-sub{
+  margin-top: 26px;
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.7;
+  color: rgba(251,248,243,0.78);
+  max-width: 520px;
+  font-weight: 300;
+  opacity:0;
+  animation: fade-up 1.1s var(--ease) 0.6s forwards;
+}
+.hero-actions{
+  margin-top: 44px;
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  opacity:0;
+  animation: fade-up 1.1s var(--ease) 0.8s forwards;
+}
+@keyframes fade-up{
+  from{ opacity:0; transform: translateY(28px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+/* Buttons */
+.btn{
+  position: relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap: 10px;
+  padding: 17px 36px;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  overflow:hidden;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+  isolation: isolate;
+}
+.btn span{ position:relative; z-index:2; display:inline-flex; align-items:center; gap:9px; }
+.btn-primary{
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--olive-deep);
+  animation: breathe 3.6s ease-in-out infinite;
+}
+.btn-primary:hover{
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(184,146,74,0.45);
+}
+.btn-ghost{
+  background: rgba(251,248,243,0.08);
+  color: var(--ivory);
+  border: 1px solid rgba(251,248,243,0.4);
+}
+.btn-ghost:hover{
+  background: rgba(251,248,243,0.16);
+  transform: translateY(-3px);
+  border-color: rgba(251,248,243,0.7);
+}
+.btn-dark{
+  background: var(--olive-deep);
+  color: var(--ivory);
+}
+.btn-dark:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(45,59,46,0.35);
+}
+@keyframes breathe{
+  0%,100%{ box-shadow: 0 8px 24px rgba(184,146,74,0.25); }
+  50%{ box-shadow: 0 8px 36px rgba(184,146,74,0.55); }
+}
+
+/* Ripple effect span (added via JS on click) */
+.ripple{
+  position:absolute;
+  border-radius:50%;
+  background: rgba(255,255,255,0.55);
+  transform: scale(0);
+  animation: ripple-anim .65s ease-out;
+  pointer-events:none;
+  z-index:1;
+}
+@keyframes ripple-anim{
+  to{ transform: scale(3.2); opacity:0; }
+}
+
+.scroll-hint{
+  position:absolute;
+  bottom: 38px;
+  left:50%;
+  transform: translateX(-50%);
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  color: rgba(251,248,243,0.65);
+  font-size:11px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  opacity:0;
+  animation: fade-up 1s var(--ease) 1.2s forwards;
+}
+.scroll-hint .line{
+  width:1px; height:38px;
+  background: linear-gradient(180deg, rgba(251,248,243,0.8), transparent);
+  position:relative;
+  overflow:hidden;
+}
+.scroll-hint .line::after{
+  content:'';
+  position:absolute;
+  top:-100%; left:0;
+  width:100%; height:100%;
+  background: var(--gold-light);
+  animation: scroll-line 2.2s ease-in-out infinite;
+}
+@keyframes scroll-line{
+  0%{ top:-100%; }
+  60%{ top:100%; }
+  100%{ top:100%; }
+}
+
+@media (max-width: 640px){
+  .hero-actions{ flex-direction:column; align-items: stretch; }
+  .btn{ padding: 16px 28px; }
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about{
+  padding: 150px 0 110px;
+  background: var(--ivory);
+  position:relative;
+}
+.about-grid{
+  display:grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 90px;
+  align-items:center;
+}
+.about-media{
+  position:relative;
+}
+.about-media-main{
+  border-radius: var(--radius-lg);
+  overflow:hidden;
+  box-shadow: 0 30px 70px rgba(45,59,46,0.18);
+}
+.about-media-main img{
+  width:100%; height: 560px; object-fit:cover;
+  transition: transform 1.2s var(--ease);
+}
+.about-media:hover .about-media-main img{ transform: scale(1.06); }
+
+.about-media-float{
+  position:absolute;
+  bottom: -50px; left: -50px;
+  width: 230px;
+  border-radius: var(--radius-md);
+  overflow:hidden;
+  box-shadow: 0 24px 50px rgba(45,59,46,0.25);
+  border: 6px solid var(--ivory);
+  animation: gentle-bob 6s ease-in-out infinite;
+}
+.about-media-float img{ width:100%; height:170px; object-fit:cover; }
+@keyframes gentle-bob{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-14px); }
+}
+
+.about-badge{
+  position:absolute;
+  top: -28px; right: 10px;
+  width: 132px; height:132px;
+  border-radius:50%;
+  background: var(--olive-deep);
+  color: var(--ivory);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  box-shadow: 0 18px 40px rgba(45,59,46,0.35);
+  animation: spin-slow 18s linear infinite;
+}
+.about-badge .num{
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight:600;
+  animation: none;
+}
+.about-badge span{
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform:uppercase;
+  opacity:0.8;
+  max-width: 90px;
+  line-height:1.3;
+}
+.about-badge-inner{
+  animation: counter-spin 18s linear infinite;
+}
+@keyframes spin-slow{ from{ transform: rotate(0deg); } to{ transform: rotate(360deg); } }
+@keyframes counter-spin{ from{ transform: rotate(0deg); } to{ transform: rotate(-360deg); } }
+
+.about-content .eyebrow{ margin-bottom: 20px; }
+.about-content h2{
+  font-family: var(--font-display);
+  font-weight:500;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.12;
+  color: var(--olive-deep);
+}
+.about-content p{
+  margin-top: 22px;
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  max-width: 520px;
+}
+.about-values{
+  margin-top: 38px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.value-item{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+}
+.value-item .ico{
+  flex-shrink:0;
+  width:38px; height:38px;
+  border-radius:50%;
+  background: var(--blush);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--olive-deep);
+  transition: transform .4s var(--ease), background .4s var(--ease);
+}
+.value-item:hover .ico{
+  transform: rotate(-12deg) scale(1.1);
+  background: var(--gold-light);
+}
+.value-item .ico svg{ width:18px; height:18px; }
+.value-item h4{
+  font-size: 15.5px;
+  font-weight:600;
+  color: var(--olive-deep);
+  margin-bottom:4px;
+}
+.value-item p{
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height:1.6;
+  margin:0;
+}
+
+/* Stats strip */
+.stats{
+  margin-top: 110px;
+  padding: 56px 0;
+  background: var(--olive-deep);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow:hidden;
+}
+.stats::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background: radial-gradient(circle at 15% 20%, rgba(184,146,74,0.18), transparent 50%),
+              radial-gradient(circle at 85% 80%, rgba(232,196,192,0.12), transparent 50%);
+}
+.stats-grid{
+  position:relative;
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align:center;
+}
+.stats-grid > div{
+  border-right: 1px solid rgba(251,248,243,0.12);
+  padding: 0 20px;
+}
+.stats-grid > div:last-child{ border-right:none; }
+.stat-num{
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.4vw, 52px);
+  font-weight:600;
+  color: var(--ivory);
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:2px;
+}
+.stat-num .suffix{ color: var(--gold-light); font-size: 0.6em; }
+.stat-label{
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: rgba(251,248,243,0.65);
+}
+
+@media (max-width: 900px){
+  .about-grid{ grid-template-columns: 1fr; gap: 70px; }
+  .about-media-main img{ height: 420px; }
+  .about-media-float{ width: 170px; left: 0; bottom: -30px; }
+  .stats-grid{ grid-template-columns: repeat(2,1fr); gap: 30px 0; }
+  .stats-grid > div:nth-child(2){ border-right:none; }
+  .stats-grid > div:nth-child(1), .stats-grid > div:nth-child(2){ border-bottom: 1px solid rgba(251,248,243,0.12); padding-bottom:26px; }
+}
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.services{
+  padding: 130px 0;
+  background: var(--ivory-deep);
+  position:relative;
+  overflow:hidden;
+}
+.services-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+}
+.service-card{
+  position:relative;
+  background: var(--ivory);
+  border-radius: var(--radius-md);
+  padding: 38px 28px 32px;
+  border: 1px solid rgba(45,59,46,0.07);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease);
+  overflow:hidden;
+}
+.service-card::before{
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blush-deep), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s var(--ease);
+}
+.service-card:hover{
+  transform: translateY(-12px);
+  box-shadow: 0 30px 60px rgba(45,59,46,0.16);
+  border-color: transparent;
+}
+.service-card:hover::before{ transform: scaleX(1); }
+
+.service-icon{
+  width: 58px; height:58px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--blush), var(--ivory-deep));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--olive-deep);
+  margin-bottom: 26px;
+  transition: transform .5s var(--ease), background .5s var(--ease);
+}
+.service-card:hover .service-icon{
+  transform: rotate(8deg) scale(1.08);
+  background: linear-gradient(135deg, var(--gold-light), var(--blush));
+}
+.service-icon svg{ width:26px; height:26px; }
+
+.service-card h3{
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight:600;
+  color: var(--olive-deep);
+  margin-bottom: 12px;
+}
+.service-card p{
+  font-size: 14.5px;
+  line-height:1.7;
+  color: var(--ink-soft);
+  min-height: 84px;
+}
+.service-foot{
+  margin-top: 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(45,59,46,0.15);
+}
+.service-price{
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight:600;
+  color: var(--olive-deep);
+}
+.service-price span{
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-weight:400;
+}
+.service-link{
+  width:38px; height:38px;
+  border-radius:50%;
+  background: var(--olive-deep);
+  color: var(--ivory);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition: transform .4s var(--ease), background .4s var(--ease);
+}
+.service-card:hover .service-link{
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.service-link svg{ width:16px; height:16px; }
+
+@media (max-width: 1024px){
+  .services-grid{ grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 560px){
+  .services-grid{ grid-template-columns: 1fr; }
+  .service-card p{ min-height:auto; }
+}
+
+/* ============================================================
+   GALLERY — Masonry grid
+   ============================================================ */
+.gallery{
+  padding: 130px 0;
+  background: var(--ivory);
+}
+.masonry{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 10px;
+  gap: 22px;
+}
+.masonry-item{
+  position:relative;
+  border-radius: var(--radius-md);
+  overflow:hidden;
+  cursor: pointer;
+}
+.masonry-item img{
+  width:100%; height:100%;
+  object-fit:cover;
+  transition: transform 1s var(--ease);
+}
+.masonry-item:hover img{ transform: scale(1.12); }
+.masonry-overlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, transparent 40%, rgba(28,38,32,0.88) 100%);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding: 22px;
+  opacity:0;
+  transition: opacity .45s var(--ease);
+}
+.masonry-item:hover .masonry-overlay{ opacity:1; }
+.masonry-overlay .tag{
+  font-size: 11px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color: var(--gold-light);
+  font-weight:600;
+  margin-bottom: 6px;
+  transform: translateY(10px);
+  opacity:0;
+  transition: transform .5s var(--ease) .05s, opacity .5s var(--ease) .05s;
+}
+.masonry-overlay .title{
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--ivory);
+  transform: translateY(10px);
+  opacity:0;
+  transition: transform .5s var(--ease) .12s, opacity .5s var(--ease) .12s;
+}
+.masonry-item:hover .tag, .masonry-item:hover .title{
+  transform: translateY(0);
+  opacity:1;
+}
+.masonry-item .zoom-ico{
+  position:absolute;
+  top: 18px; right: 18px;
+  width: 38px; height:38px;
+  border-radius:50%;
+  background: rgba(251,248,243,0.92);
+  color: var(--olive-deep);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transform: scale(0.6);
+  transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+.masonry-item:hover .zoom-ico{ opacity:1; transform: scale(1); }
+.masonry-item .zoom-ico svg{ width:16px; height:16px; }
+
+/* Span sizes for organic masonry layout */
+.span-tall{ grid-row: span 34; }
+.span-mid{ grid-row: span 26; }
+.span-short{ grid-row: span 20; }
+.span-wide{ grid-column: span 2; grid-row: span 22; }
+
+@media (max-width: 1024px){
+  .masonry{ grid-template-columns: repeat(2,1fr); }
+  .span-wide{ grid-column: span 2; }
+}
+@media (max-width: 560px){
+  .masonry{ grid-template-columns: 1fr; }
+  .span-wide{ grid-column: span 1; }
+  .span-tall, .span-mid, .span-short{ grid-row: span 24; }
+}
+
+/* ============================================================
+   WHY US
+   ============================================================ */
+.why-us{
+  padding: 130px 0;
+  background: var(--olive-deep);
+  position:relative;
+  overflow:hidden;
+}
+.why-us::before{
+  content:'';
+  position:absolute;
+  top:-10%; right:-10%;
+  width:50%; height:70%;
+  background: radial-gradient(circle, rgba(184,146,74,0.16), transparent 60%);
+  pointer-events:none;
+}
+.why-us .eyebrow{ color: var(--gold-light); }
+.why-us .section-head h2{ color: var(--ivory); }
+.why-us .section-head p{ color: rgba(251,248,243,0.7); }
+
+.why-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.why-card{
+  background: rgba(251,248,243,0.05);
+  border: 1px solid rgba(251,248,243,0.1);
+  border-radius: var(--radius-md);
+  padding: 36px 30px;
+  transition: transform .5s var(--ease), background .5s var(--ease), border-color .5s var(--ease);
+}
+.why-card:hover{
+  transform: translateY(-10px);
+  background: rgba(251,248,243,0.09);
+  border-color: rgba(184,146,74,0.4);
+}
+.why-num{
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+.why-card .ico{
+  width: 50px; height:50px;
+  border-radius:14px;
+  background: rgba(232,196,192,0.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--blush);
+  margin-bottom: 22px;
+  transition: transform .5s var(--ease);
+}
+.why-card:hover .ico{ transform: scale(1.1) rotate(-6deg); }
+.why-card .ico svg{ width:24px; height:24px; }
+.why-card h3{
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight:600;
+  color: var(--ivory);
+  margin-bottom: 10px;
+}
+.why-card p{
+  font-size: 14.5px;
+  line-height:1.7;
+  color: rgba(251,248,243,0.62);
+}
+
+@media (max-width: 1024px){ .why-grid{ grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 640px){ .why-grid{ grid-template-columns: 1fr; } }
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials{
+  padding: 130px 0;
+  background: var(--ivory);
+  text-align:center;
+}
+.testimonials .section-head{ margin-left:auto; margin-right:auto; }
+.slider-wrap{
+  position:relative;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.slider-track{
+  position:relative;
+  min-height: 280px;
+}
+.t-slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transform: translateX(40px);
+  transition: opacity .6s var(--ease), transform .6s var(--ease);
+  pointer-events:none;
+}
+.t-slide.active{
+  opacity:1;
+  transform: translateX(0);
+  pointer-events:auto;
+  position: relative;
+}
+.t-stars{
+  display:flex;
+  justify-content:center;
+  gap: 4px;
+  color: var(--gold);
+  margin-bottom: 26px;
+}
+.t-stars svg{ width:20px; height:20px; }
+.t-quote{
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: clamp(20px, 2.6vw, 27px);
+  line-height: 1.6;
+  color: var(--olive-deep);
+  max-width: 640px;
+  margin: 0 auto;
+}
+.t-author{
+  margin-top: 30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap: 14px;
+}
+.t-author img{
+  width:50px; height:50px;
+  border-radius:50%;
+  object-fit:cover;
+  border: 2px solid var(--blush);
+}
+.t-author-name{
+  font-weight:600;
+  font-size: 15px;
+  color: var(--olive-deep);
+  text-align:left;
+}
+.t-author-role{
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  text-align:left;
+}
+
+.slider-dots{
+  display:flex;
+  justify-content:center;
+  gap: 10px;
+  margin-top: 44px;
+}
+.slider-dots button{
+  width:9px; height:9px;
+  border-radius:50%;
+  background: rgba(45,59,46,0.2);
+  transition: all .4s var(--ease);
+}
+.slider-dots button.active{
+  width: 28px;
+  border-radius: 6px;
+  background: var(--gold);
+}
+.slider-arrows{
+  position:absolute;
+  top:50%;
+  left:0; right:0;
+  display:flex;
+  justify-content:space-between;
+  transform: translateY(-50%);
+  pointer-events:none;
+}
+.slider-arrows button{
+  pointer-events:auto;
+  width: 48px; height:48px;
+  border-radius:50%;
+  background: var(--ivory);
+  box-shadow: 0 10px 26px rgba(45,59,46,0.14);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--olive-deep);
+  transition: transform .35s var(--ease), background .35s var(--ease);
+}
+.slider-arrows button:hover{ background: var(--blush); transform: scale(1.08); }
+.slider-arrows svg{ width:18px; height:18px; }
+
+@media (max-width: 760px){
+  .slider-arrows{ display:none; }
+}
+
+/* ============================================================
+   CTA BANNER
+   ============================================================ */
+.cta-banner{
+  margin: 0 auto;
+  max-width: var(--container);
+  padding: 0 32px;
+}
+.cta-inner{
+  position:relative;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, var(--olive-deep), var(--olive-soft));
+  padding: 90px 60px;
+  text-align:center;
+  overflow:hidden;
+  isolation:isolate;
+}
+.cta-inner::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background: radial-gradient(circle at 20% 30%, rgba(232,196,192,0.18), transparent 45%),
+              radial-gradient(circle at 85% 75%, rgba(184,146,74,0.22), transparent 50%);
+  z-index:-1;
+}
+.cta-inner h2{
+  font-family: var(--font-display);
+  font-weight:500;
+  font-size: clamp(32px, 4.6vw, 54px);
+  color: var(--ivory);
+  line-height:1.12;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.cta-inner p{
+  margin-top:20px;
+  color: rgba(251,248,243,0.72);
+  font-size: 16.5px;
+  max-width: 480px;
+  margin-left:auto; margin-right:auto;
+}
+.cta-inner .hero-actions{
+  justify-content:center;
+  margin-top: 40px;
+  opacity:1;
+  animation:none;
+}
+.cta-decor{
+  position:absolute;
+  pointer-events:none;
+}
+
+@media (max-width: 640px){
+  .cta-inner{ padding: 64px 28px; }
+}
+
+/* ============================================================
+   APPLICATION FORM
+   ============================================================ */
+.order-section{
+  padding: 130px 0;
+  background: var(--ivory-deep);
+}
+.order-grid{
+  display:grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 70px;
+  align-items:flex-start;
+}
+.order-info h2{
+  font-family: var(--font-display);
+  font-size: clamp(30px,3.6vw,44px);
+  font-weight:500;
+  color: var(--olive-deep);
+  line-height:1.15;
+}
+.order-info p{
+  margin-top:20px;
+  color: var(--ink-soft);
+  font-size:16px;
+  line-height:1.75;
+  max-width: 420px;
+}
+.order-points{
+  margin-top: 34px;
+  display:flex;
+  flex-direction:column;
+  gap: 18px;
+}
+.order-points li{
+  display:flex;
+  align-items:center;
+  gap: 14px;
+  font-size: 14.5px;
+  color: var(--olive-deep);
+  font-weight:500;
+}
+.order-points .check{
+  width:26px; height:26px;
+  border-radius:50%;
+  background: var(--blush);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--olive-deep);
+  flex-shrink:0;
+}
+.order-points .check svg{ width:13px; height:13px; }
+
+.order-form{
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: var(--radius-lg);
+  padding: 46px;
+  box-shadow: 0 30px 70px rgba(45,59,46,0.1);
+  position:relative;
+}
+.field{
+  position:relative;
+  margin-bottom: 26px;
+}
+.field input, .field textarea{
+  width:100%;
+  padding: 18px 20px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(45,59,46,0.15);
+  background: rgba(255,255,255,0.7);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink);
+  transition: border-color .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+}
+.field textarea{ min-height: 110px; resize:vertical; }
+.field input::placeholder, .field textarea::placeholder{ color: transparent; }
+.field label{
+  position:absolute;
+  left: 20px; top: 18px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  pointer-events:none;
+  transition: all .25s var(--ease);
+  background: transparent;
+  padding: 0 4px;
+}
+.field input:focus, .field textarea:focus{
+  outline:none;
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 0 0 4px rgba(184,146,74,0.12);
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label{
+  top: -9px;
+  left: 14px;
+  font-size: 12px;
+  color: var(--gold);
+  background: var(--ivory);
+  font-weight:600;
+  letter-spacing:0.03em;
+}
+.field.error input, .field.error textarea{
+  border-color: #C0564F;
+}
+.field-error-msg{
+  display:none;
+  font-size: 12.5px;
+  color: #C0564F;
+  margin-top: 6px;
+  padding-left: 4px;
+}
+.field.error .field-error-msg{ display:block; }
+
+.form-submit{
+  width:100%;
+  margin-top: 6px;
+}
+.form-note{
+  margin-top:16px;
+  font-size:12.5px;
+  color: var(--ink-soft);
+  text-align:center;
+  line-height:1.6;
+}
+
+.success-message{
+  position:absolute;
+  inset:0;
+  background: rgba(251,248,243,0.97);
+  border-radius: var(--radius-lg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding: 40px;
+  opacity:0;
+  visibility:hidden;
+  transform: scale(0.95);
+  transition: opacity .5s var(--ease), transform .5s var(--ease), visibility .5s;
+}
+.success-message.show{
+  opacity:1; visibility:visible; transform:scale(1);
+}
+.success-icon{
+  width: 76px; height:76px;
+  border-radius:50%;
+  background: var(--blush);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--olive-deep);
+  margin-bottom: 24px;
+  animation: success-pop .6s var(--ease);
+}
+@keyframes success-pop{
+  0%{ transform: scale(0); }
+  60%{ transform: scale(1.15); }
+  100%{ transform: scale(1); }
+}
+.success-icon svg{ width:34px; height:34px; }
+.success-message h3{
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--olive-deep);
+  margin-bottom: 10px;
+}
+.success-message p{
+  font-size:14.5px;
+  color: var(--ink-soft);
+  max-width: 320px;
+  line-height:1.6;
+}
+
+@media (max-width: 900px){
+  .order-grid{ grid-template-columns: 1fr; gap: 50px; }
+  .order-form{ padding: 32px 24px; }
+}
+
+/* ============================================================
+   CONTACTS
+   ============================================================ */
+.contacts{
+  padding: 110px 0;
+  background: var(--ivory);
+}
+.contacts-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.contact-card{
+  padding: 32px 26px;
+  border-radius: var(--radius-md);
+  background: var(--ivory-deep);
+  transition: transform .45s var(--ease), background .45s var(--ease), box-shadow .45s var(--ease);
+}
+.contact-card:hover{
+  transform: translateY(-8px);
+  background: var(--ivory);
+  box-shadow: 0 24px 50px rgba(45,59,46,0.12);
+}
+.contact-card .ico{
+  width:48px; height:48px;
+  border-radius: 14px;
+  background: var(--blush);
+  color: var(--olive-deep);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:20px;
+  transition: transform .4s var(--ease);
+}
+.contact-card:hover .ico{ transform: rotate(-8deg) scale(1.08); }
+.contact-card .ico svg{ width:22px; height:22px; }
+.contact-card h4{
+  font-size: 13px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.contact-card .val{
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--olive-deep);
+  line-height:1.4;
+}
+
+@media (max-width: 1024px){ .contacts-grid{ grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 560px){ .contacts-grid{ grid-template-columns: 1fr; } }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{
+  background: var(--olive-deep);
+  padding: 80px 0 30px;
+  color: rgba(251,248,243,0.7);
+  position:relative;
+  overflow:hidden;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  gap: 50px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(251,248,243,0.1);
+}
+.footer-brand .logo{ color: var(--ivory); margin-bottom: 18px; }
+.footer-brand p{
+  font-size: 14px;
+  line-height:1.75;
+  max-width: 280px;
+  color: rgba(251,248,243,0.55);
+}
+.footer-social{
+  display:flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+.footer-social a{
+  width: 40px; height:40px;
+  border-radius:50%;
+  background: rgba(251,248,243,0.08);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition: background .4s var(--ease), transform .4s var(--ease);
+}
+.footer-social a:hover{
+  background: var(--gold);
+  transform: translateY(-4px);
+  color: var(--olive-deep);
+}
+.footer-social svg{ width:17px; height:17px; }
+
+.footer-col h5{
+  font-size: 13px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color: var(--ivory);
+  margin-bottom: 22px;
+  font-weight:600;
+}
+.footer-col ul{ display:flex; flex-direction:column; gap:13px; }
+.footer-col a{
+  font-size: 14.5px;
+  color: rgba(251,248,243,0.6);
+  transition: color .3s var(--ease), padding-left .3s var(--ease);
+}
+.footer-col a:hover{ color: var(--ivory); padding-left: 4px; }
+
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top: 28px;
+  font-size: 13px;
+  color: rgba(251,248,243,0.45);
+  flex-wrap:wrap;
+  gap: 12px;
+}
+.footer-bottom a{ color: rgba(251,248,243,0.45); }
+.footer-bottom a:hover{ color: var(--gold-light); }
+.footer-legal{ display:flex; gap:24px; }
+
+@media (max-width: 900px){
+  .footer-grid{ grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 560px){
+  .footer-grid{ grid-template-columns: 1fr; }
+  .footer-bottom{ flex-direction:column; text-align:center; }
+}
+
+/* Back to top button */
+.back-to-top{
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 52px; height:52px;
+  border-radius:50%;
+  background: var(--olive-deep);
+  color: var(--ivory);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index: 80;
+  opacity:0;
+  transform: translateY(20px) scale(0.8);
+  pointer-events:none;
+  transition: opacity .4s var(--ease), transform .4s var(--ease), background .4s var(--ease);
+  box-shadow: 0 14px 30px rgba(45,59,46,0.3);
+}
+.back-to-top.show{
+  opacity:1; transform: translateY(0) scale(1); pointer-events:auto;
+}
+.back-to-top:hover{ background: var(--gold); }
+.back-to-top svg{ width:18px; height:18px; }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 24 24&#39;%3E%3Cpath d=&#39;M12 2C12 2 9 5 9 8C9 9.65685 10.3431 11 12 11C13.6569 11 15 9.65685 15 8C15 5 12 2 12 2Z&#39; fill=&#39;%232D3B2E&#39;/%3E%3Cpath d=&#39;M12 22C12 22 9 19 9 16C9 14.3431 10.3431 13 12 13C13.6569 13 15 14.3431 15 16C15 19 12 22 12 22Z&#39; fill=&#39;%232D3B2E&#39;/%3E%3Cpath d=&#39;M2 12C2 12 5 9 8 9C9.65685 9 11 10.3431 11 12C11 13.6569 9.65685 15 8 15C5 15 2 12 2 12Z&#39; fill=&#39;%232D3B2E&#39;/%3E%3Cpath d=&#39;M22 12C22 12 19 9 16 9C14.3431 9 13 10.3431 13 12C13 13.6569 14.3431 15 16 15C19 15 22 12 22 12Z&#39; fill=&#39;%232D3B2E&#39;/%3E%3C/svg%3E">
+</head>
+<body>
+<!-- Custom cursor element -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true" style="transform: translate(796px, 2px) translate(-50%, -50%);"></div>
+
+<!-- Floating petals canvas layer (decorative, behind content) -->
+<div class="petals-field" id="petalsField" aria-hidden="true"></div>
+
+<!-- ============================================================
+     HEADER — фіксована навігація зі скляним ефектом при скролі
+     ============================================================ -->
+<header class="site-header" id="siteHeader">
+  <div class="container nav-inner">
+    <a href="file:///C:/Users/rozaq/Downloads/vesna.html#top" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C12 2 9 5 9 8C9 9.65685 10.3431 11 12 11C13.6569 11 15 9.65685 15 8C15 5 12 2 12 2Z" fill="currentColor"></path>
+        <path d="M12 22C12 22 9 19 9 16C9 14.3431 10.3431 13 12 13C13.6569 13 15 14.3431 15 16C15 19 12 22 12 22Z" fill="currentColor"></path>
+        <path d="M2 12C2 12 5 9 8 9C9.65685 9 11 10.3431 11 12C11 13.6569 9.65685 15 8 15C5 15 2 12 2 12Z" fill="currentColor"></path>
+        <path d="M22 12C22 12 19 9 16 9C14.3431 9 13 10.3431 13 12C13 13.6569 14.3431 15 16 15C19 15 22 12 22 12Z" fill="currentColor"></path>
+      </svg>
+      VESNA
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="file:///C:/Users/rozaq/Downloads/vesna.html#about">Про нас</a>
+      <a href="file:///C:/Users/rozaq/Downloads/vesna.html#services">Послуги</a>
+      <a href="file:///C:/Users/rozaq/Downloads/vesna.html#gallery">Галерея</a>
+      <a href="file:///C:/Users/rozaq/Downloads/vesna.html#reviews">Відгуки</a>
+      <a href="file:///C:/Users/rozaq/Downloads/vesna.html#contacts">Контакти</a>
+      <a href="file:///C:/Users/rozaq/Downloads/vesna.html#order" class="nav-cta">Замовити букет</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============================================================
+     HERO — повноекранний емоційний вступ
+     ============================================================ -->
+<section class="hero" aria-label="Головний екран">
+  <div class="hero-bg" id="heroBg" style="transform: translateY(0px);">
+    <img src="./index.html1_files/photo-1490750967868-88aa4486c946" alt="Розкішний весняний букет у студії VESNA" loading="eager">
+  </div>
+
+  <!-- Decorative floating/rotating SVG flowers -->
+  <div class="hero-decor" aria-hidden="true">
+    <svg class="float-slow" style="top:14%; left:7%; width:70px; opacity:.5;" viewBox="0 0 60 60" fill="none">
+      <circle cx="30" cy="20" r="8" fill="#E8C4C0" opacity=".8"></circle>
+      <circle cx="20" cy="30" r="8" fill="#E8C4C0" opacity=".6"></circle>
+      <circle cx="40" cy="30" r="8" fill="#E8C4C0" opacity=".6"></circle>
+      <circle cx="30" cy="38" r="8" fill="#E8C4C0" opacity=".7"></circle>
+      <circle cx="30" cy="29" r="6" fill="#B8924A"></circle>
+    </svg>
+    <svg class="float-med" style="top:62%; left:84%; width:54px; opacity:.45;" viewBox="0 0 60 60" fill="none">
+      <circle cx="30" cy="20" r="8" fill="#FBF8F3" opacity=".7"></circle>
+      <circle cx="20" cy="30" r="8" fill="#FBF8F3" opacity=".5"></circle>
+      <circle cx="40" cy="30" r="8" fill="#FBF8F3" opacity=".5"></circle>
+      <circle cx="30" cy="38" r="8" fill="#FBF8F3" opacity=".6"></circle>
+      <circle cx="30" cy="29" r="6" fill="#D4B679"></circle>
+    </svg>
+    <svg class="float-slow" style="top:74%; left:12%; width:40px; opacity:.4; animation-delay:-4s;" viewBox="0 0 60 60" fill="none">
+      <circle cx="30" cy="20" r="8" fill="#E8C4C0" opacity=".7"></circle>
+      <circle cx="20" cy="30" r="8" fill="#E8C4C0" opacity=".5"></circle>
+      <circle cx="40" cy="30" r="8" fill="#E8C4C0" opacity=".5"></circle>
+      <circle cx="30" cy="38" r="8" fill="#E8C4C0" opacity=".6"></circle>
+    </svg>
+  </div>
+
+  <div class="container hero-content">
+    <p class="hero-eyebrow">Авторська флористична студія</p>
+    <h1>Квіти, що <em>говорять</em><br>замість тебе</h1>
+    <p class="hero-sub">VESNA створює букети-враження — для миттєвостей, які варто підкреслити. Без шаблонів. Без поспіху. Лише живі квіти, інтуїція флориста і ваша емоція.</p>
+    <div class="hero-actions">
+      <a href="file:///C:/Users/rozaq/Downloads/vesna.html#order" class="btn btn-primary" data-ripple=""><span>Замовити букет <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
+      <a href="file:///C:/Users/rozaq/Downloads/vesna.html#gallery" class="btn btn-ghost" data-ripple=""><span>Дивитись галерею</span></a>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Гортайте</span>
+    <span class="line"></span>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT — історія бренду, цінності, статистика
+     ============================================================ -->
+<section class="about" id="about" aria-label="Про нас">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-media reveal left in">
+        <div class="about-media-main">
+          <img src="./index.html1_files/photo-1455156218388-5e61b526818b" alt="Флорист VESNA складає авторський букет з рожевих троянд та евкаліпта" loading="lazy">
+        </div>
+        <div class="about-media-float">
+          <img src="./index.html1_files/photo-1472791108553-c9405341e398" alt="Свіжі квіти у студії VESNA" loading="lazy">
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-inner">
+            <div class="num">9</div>
+            <span>років турботи про красу</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content reveal right in">
+        <p class="eyebrow">Наша філософія</p>
+        <h2>Букет — це лист,<br>який ще не прочитали</h2>
+        <p>VESNA народилась з простої ідеї: квіти повинні відчуватись, а не просто виглядати. Ми працюємо лише зі свіжим зрізом від європейських ферм, складаємо кожен букет вручну й ніколи не повторюємо композиції двічі — кожна історія заслуговує на свою.</p>
+
+        <div class="about-values">
+          <div class="value-item">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 15.5 4 9.5C4 6.5 6.5 4 9.5 4C11 4 12 5 12 5C12 5 13 4 14.5 4C17.5 4 20 6.5 20 9.5C20 15.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.8"></path></svg></div>
+            <div><h4>Щирість</h4><p>Кожен букет відображає справжню емоцію замовлення</p></div>
+          </div>
+          <div class="value-item">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></div>
+            <div><h4>Якість</h4><p>Лише свіжий зріз від перевірених європейських ферм</p></div>
+          </div>
+          <div class="value-item">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 7V12L15 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></div>
+            <div><h4>Точність</h4><p>Доставка у визначений час, до хвилини</p></div>
+          </div>
+          <div class="value-item">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path><path d="M9 9C9 9 10 11 12 11C14 11 15 9 15 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></div>
+            <div><h4>Індивідуальність</h4><p>Жодна композиція не повторюється двічі</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated stats counters -->
+    <div class="stats reveal in">
+      <div class="container stats-grid">
+        <div>
+          <div class="stat-num"><span data-count="9">9</span></div>
+          <div class="stat-label">років на ринку</div>
+        </div>
+        <div>
+          <div class="stat-num"><span data-count="14200">14&nbsp;200</span><span class="suffix">+</span></div>
+          <div class="stat-label">щасливих букетів</div>
+        </div>
+        <div>
+          <div class="stat-num"><span data-count="98">98</span><span class="suffix">%</span></div>
+          <div class="stat-label">клієнтів повертаються</div>
+        </div>
+        <div>
+          <div class="stat-num"><span data-count="60">60</span><span class="suffix">хв</span></div>
+          <div class="stat-label">найшвидша доставка</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES — 4 ключові послуги студії
+     ============================================================ -->
+<section class="services" id="services" aria-label="Послуги">
+  <div class="container">
+    <div class="section-head reveal in">
+      <p class="eyebrow">Що ми робимо</p>
+      <h2>Послуги для кожного приводу</h2>
+      <p>Від спонтанного "просто тому що" до головного дня вашого життя — у нас є формат, що підходить.</p>
+    </div>
+
+    <div class="services-grid reveal-stagger">
+      <div class="service-card reveal in" style="--i:0">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 15.5 4 9.5C4 6.5 6.5 4 9.5 4C11 4 12 5 12 5C12 5 13 4 14.5 4C17.5 4 20 6.5 20 9.5C20 15.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"></path></svg></div>
+        <h3>Авторські букети</h3>
+        <p>Унікальна композиція під настрій, колір чи подію — створена флористом особисто для вас, без шаблонів.</p>
+        <div class="service-foot">
+          <div class="service-price">від 1 450 ₴ <span>/ букет</span></div>
+          <a href="file:///C:/Users/rozaq/Downloads/vesna.html#order" class="service-link" aria-label="Замовити авторський букет"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        </div>
+      </div>
+
+      <div class="service-card reveal in" style="--i:1">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7L12 13L21 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="3" y="7" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"></rect></svg></div>
+        <h3>Доставка квітів</h3>
+        <p>Точно у визначений час, у фірмовій упаковці, з турботою про кожну пелюстку в дорозі.</p>
+        <div class="service-foot">
+          <div class="service-price">від 150 ₴ <span>/ по місту</span></div>
+          <a href="file:///C:/Users/rozaq/Downloads/vesna.html#order" class="service-link" aria-label="Замовити доставку"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        </div>
+      </div>
+
+      <div class="service-card reveal in" style="--i:2">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 9 5 9 8C9 9.65685 10.3431 11 12 11C13.6569 11 15 9.65685 15 8C15 5 12 2 12 2Z" stroke="currentColor" stroke-width="1.6"></path><path d="M5 21C5 17 8 14 12 14C16 14 19 17 19 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></div>
+        <h3>Весільна флористика</h3>
+        <p>Букет нареченої, бутоньєрки, оформлення залу та арки — цілісний образ вашого свята від першого ескізу.</p>
+        <div class="service-foot">
+          <div class="service-price">від 8 900 ₴ <span>/ пакет</span></div>
+          <a href="file:///C:/Users/rozaq/Downloads/vesna.html#order" class="service-link" aria-label="Замовити весільну флористику"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        </div>
+      </div>
+
+      <div class="service-card reveal in" style="--i:3">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4H20V20H4V4Z" stroke="currentColor" stroke-width="1.6"></path><path d="M4 9H20" stroke="currentColor" stroke-width="1.6"></path><path d="M9 4V9" stroke="currentColor" stroke-width="1.6"></path></svg></div>
+        <h3>Квіткова підписка</h3>
+        <p>Свіжий букет щотижня чи щомісяця — без зайвих думок про привід, просто красива звичка.</p>
+        <div class="service-foot">
+          <div class="service-price">від 990 ₴ <span>/ місяць</span></div>
+          <a href="file:///C:/Users/rozaq/Downloads/vesna.html#order" class="service-link" aria-label="Оформити підписку"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY — masonry-сітка з hover zoom та overlay
+     ============================================================ -->
+<section class="gallery" id="gallery" aria-label="Галерея робіт">
+  <div class="container">
+    <div class="section-head center reveal in">
+      <p class="eyebrow">Натхнення</p>
+      <h2>Кожен букет — окрема історія</h2>
+      <p>Невелика добірка робіт нашої студії: від камерних букетів до весільного оформлення.</p>
+    </div>
+
+    <div class="masonry">
+      <div class="masonry-item span-tall reveal in" style="--i:0">
+        <img src="./index.html1_files/photo-1462275646964-a0e3386b89fa" alt="Авторський букет з піоній та троянд" loading="lazy">
+        <div class="zoom-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></div>
+        <div class="masonry-overlay"><span class="tag">Авторський букет</span><span class="title">Пудрова симфонія</span></div>
+      </div>
+      <div class="masonry-item span-mid reveal in" style="--i:1">
+        <img src="./index.html1_files/photo-1488928741225-2aaf732c96cc" alt="Букет квітів крупним планом" loading="lazy">
+        <div class="zoom-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></div>
+        <div class="masonry-overlay"><span class="tag">Крупним планом</span><span class="title">Жива деталь</span></div>
+      </div>
+      <div class="masonry-item span-wide reveal in" style="--i:2">
+        <img src="./index.html1_files/photo-1471696035578-3d8c78d99684" alt="Святкове квіткове оформлення" loading="lazy">
+        <div class="zoom-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></div>
+        <div class="masonry-overlay"><span class="tag">Оформлення</span><span class="title">Святковий стіл</span></div>
+      </div>
+      <div class="masonry-item span-short reveal in" style="--i:3">
+        <img src="./index.html1_files/photo-1455156218388-5e61b526818b(1)" alt="Букет рожевих троянд" loading="lazy">
+        <div class="zoom-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></div>
+        <div class="masonry-overlay"><span class="tag">Букет</span><span class="title">Перший подих весни</span></div>
+      </div>
+      <div class="masonry-item span-mid reveal in" style="--i:4">
+        <img src="./index.html1_files/photo-1472791108553-c9405341e398(1)" alt="Квіти у вазі, доставка" loading="lazy">
+        <div class="zoom-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></div>
+        <div class="masonry-overlay"><span class="tag">Доставка</span><span class="title">Готові до вручення</span></div>
+      </div>
+      <div class="masonry-item span-tall reveal in" style="--i:5">
+        <img src="./index.html1_files/photo-1611252871536-305c663777ab" alt="Букет на весілля" loading="lazy">
+        <div class="zoom-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></div>
+        <div class="masonry-overlay"><span class="tag">Весілля</span><span class="title">Біло-рожева класика</span></div>
+      </div>
+      <div class="masonry-item span-short reveal in" style="--i:6">
+        <img src="./index.html1_files/photo-1454982523318-4b6396f39d3a" alt="Макрофото пеонії" loading="lazy">
+        <div class="zoom-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></div>
+        <div class="masonry-overlay"><span class="tag">Деталь</span><span class="title">Пелюстка пеонії</span></div>
+      </div>
+      <div class="masonry-item span-mid reveal in" style="--i:7">
+        <img src="./index.html1_files/photo-1490750967868-88aa4486c946(1)" alt="Букет троянд для подарунка" loading="lazy">
+        <div class="zoom-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></div>
+        <div class="masonry-overlay"><span class="tag">Подарунок</span><span class="title">До дня народження</span></div>
+      </div>
+      <div class="masonry-item span-tall reveal in" style="--i:8">
+        <img src="./index.html1_files/photo-1462275646964-a0e3386b89fa" alt="Букет троянд на рожевому фоні" loading="lazy">
+        <div class="zoom-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></div>
+        <div class="masonry-overlay"><span class="tag">Романтика</span><span class="title">Червоно-біла ода</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY US — 6 переваг компанії
+     ============================================================ -->
+<section class="why-us" id="why-us" aria-label="Чому обирають нас">
+  <div class="container">
+    <div class="section-head reveal in">
+      <p class="eyebrow">Чому обирають VESNA</p>
+      <h2>Деталі, які важко не помітити</h2>
+      <p>Дрібниці, з яких складається відчуття "це справді особливо".</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal in" style="--i:0">
+        <div class="why-num">01</div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 15.5 4 9.5C4 6.5 6.5 4 9.5 4C11 4 12 5 12 5C12 5 13 4 14.5 4C17.5 4 20 6.5 20 9.5C20 15.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"></path></svg></div>
+        <h3>Свіжість до 7 днів</h3>
+        <p>Гарантуємо тривале цвітіння — спеціальна обробка стебел і рекомендації з догляду в кожному букеті.</p>
+      </div>
+      <div class="why-card reveal in" style="--i:1">
+        <div class="why-num">02</div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 7V12L15 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></div>
+        <h3>Доставка за 60 хвилин</h3>
+        <p>Експрес-формат для тих миттєвостей, що не можуть чекати — фіксований час прибуття курʼєра.</p>
+      </div>
+      <div class="why-card reveal in" style="--i:2">
+        <div class="why-num">03</div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle></svg></div>
+        <h3>Особистий флорист</h3>
+        <p>За кожним великим замовленням — персональний флорист, який супроводжує від ідеї до вручення.</p>
+      </div>
+      <div class="why-card reveal in" style="--i:3">
+        <div class="why-num">04</div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7L12 13L21 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="3" y="7" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"></rect></svg></div>
+        <h3>Елегантна упаковка</h3>
+        <p>Авторська крафт-папір, шовкові стрічки та фірмова коробка — подарунок виглядає дорого вже на вході.</p>
+      </div>
+      <div class="why-card reveal in" style="--i:4">
+        <div class="why-num">05</div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></div>
+        <h3>Гарантія заміни</h3>
+        <p>Якщо щось не сподобалось — замінимо букет безкоштовно протягом 24 годин, без зайвих запитань.</p>
+      </div>
+      <div class="why-card reveal in" style="--i:5">
+        <div class="why-num">06</div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4H20V20H4V4Z" stroke="currentColor" stroke-width="1.6"></path><path d="M4 9H20" stroke="currentColor" stroke-width="1.6"></path></svg></div>
+        <h3>Прозорі ціни</h3>
+        <p>Жодних прихованих платежів — вартість букета та доставки видно ще до підтвердження замовлення.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS — анімований слайдер відгуків
+     ============================================================ -->
+<section class="testimonials" id="reviews" aria-label="Відгуки клієнтів">
+  <div class="container">
+    <div class="section-head center reveal in">
+      <p class="eyebrow">Відгуки</p>
+      <h2>Слова, які тримають нас у формі</h2>
+    </div>
+
+    <div class="slider-wrap reveal in">
+      <div class="slider-track" id="sliderTrack">
+        <div class="t-slide active">
+          <div class="t-stars" aria-label="5 з 5 зірок">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+          </div>
+          <p class="t-quote">"Замовляла букет на ювілей мами — флорист уточнив кожну деталь, навіть улюблений запах. Коли мама відкрила коробку, у кімнаті стало тихо. Це було саме те відчуття."</p>
+          <div class="t-author">
+            <img src="./index.html1_files/photo-1488928741225-2aaf732c96cc(1)" alt="Портрет клієнтки Олени К." loading="lazy">
+            <div>
+              <div class="t-author-name">Олена К.</div>
+              <div class="t-author-role">Замовлення на ювілей</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-slide">
+          <div class="t-stars" aria-label="5 з 5 зірок">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+          </div>
+          <p class="t-quote">"VESNA оформлювала нашу весільну арку та букет нареченої. Команда приїхала за чотири години до церемонії і встигла все ідеально. Жодного зайвого стресу в той день."</p>
+          <div class="t-author">
+            <img src="./index.html1_files/photo-1462275646964-a0e3386b89fa(1)" alt="Портрет клієнтки Марини та Андрія" loading="lazy">
+            <div>
+              <div class="t-author-name">Марина та Андрій</div>
+              <div class="t-author-role">Весільна флористика</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-slide">
+          <div class="t-stars" aria-label="5 з 5 зірок">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+          </div>
+          <p class="t-quote">"Оформила підписку три місяці тому й жодного разу не пожалкувала. Квіти завжди свіжі, кур'єр пише заздалегідь, а композиції щоразу інші — ніби маленький сюрприз щотижня."</p>
+          <div class="t-author">
+            <img src="./index.html1_files/photo-1471696035578-3d8c78d99684(1)" alt="Портрет клієнтки Анастасії П." loading="lazy">
+            <div>
+              <div class="t-author-name">Анастасія П.</div>
+              <div class="t-author-role">Квіткова підписка</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-slide">
+          <div class="t-stars" aria-label="5 з 5 зірок">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z"></path></svg>
+          </div>
+          <p class="t-quote">"Заказував квіти онлайн з-за кордону для дружини — найбільше боявся, що щось піде не так. Менеджер надіслав фото готового букета перед доставкою. Дрібниця, але дуже заспокоїла."</p>
+          <div class="t-author">
+            <img src="./index.html1_files/photo-1490750967868-88aa4486c946(2)" alt="Портрет клієнта Дмитра С." loading="lazy">
+            <div>
+              <div class="t-author-name">Дмитро С.</div>
+              <div class="t-author-role">Доставка з-за кордону</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-arrows">
+        <button id="prevSlide" aria-label="Попередній відгук"><svg viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <button id="nextSlide" aria-label="Наступний відгук"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      </div>
+
+      <div class="slider-dots" id="sliderDots"><button aria-label="Відгук 1" class="active"></button><button aria-label="Відгук 2" class=""></button><button aria-label="Відгук 3" class=""></button><button aria-label="Відгук 4" class=""></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA BANNER — великий заклик до замовлення
+     ============================================================ -->
+<div class="cta-banner reveal in">
+  <div class="cta-inner">
+    <h2>Подаруйте емоцію вже сьогодні</h2>
+    <p>Залишилось зробити один крок — а ми вже знаємо, який букет стане вашим найкращим рішенням.</p>
+    <div class="hero-actions">
+      <a href="file:///C:/Users/rozaq/Downloads/vesna.html#order" class="btn btn-primary" data-ripple=""><span>Замовити зараз <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
+      <a href="tel:+380501234567" class="btn btn-ghost" data-ripple=""><span>Подзвонити</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ORDER FORM — форма заявки з валідацією
+     ============================================================ -->
+<section class="order-section" id="order" aria-label="Форма замовлення">
+  <div class="container">
+    <div class="order-grid">
+      <div class="order-info reveal left in">
+        <p class="eyebrow">Замовлення</p>
+        <h2>Розкажіть нам про момент — ми підберемо квіти</h2>
+        <p>Залиште контакти, і флорист зв'яжеться з вами протягом 15 хвилин, щоб уточнити деталі та запропонувати найкращий варіант.</p>
+        <ul class="order-points">
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Відповідь протягом 15 хвилин</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Безкоштовна консультація флориста</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Фото букета перед доставкою</li>
+        </ul>
+      </div>
+
+      <div class="order-form">
+        <form id="orderForm" novalidate="">
+          <div class="field">
+            <input type="text" id="fName" name="name" placeholder=" " autocomplete="name" required="" minlength="2">
+            <label for="fName">Ваше ім'я</label>
+            <p class="field-error-msg">Вкажіть, будь ласка, ваше ім'я (мінімум 2 символи)</p>
+          </div>
+          <div class="field">
+            <input type="tel" id="fPhone" name="phone" placeholder=" " autocomplete="tel" required="" pattern="^[\d\s\+\-\(\)]{7,}$">
+            <label for="fPhone">Номер телефону</label>
+            <p class="field-error-msg">Перевірте формат номера телефону</p>
+          </div>
+          <div class="field">
+            <textarea id="fComment" name="comment" placeholder=" "></textarea>
+            <label for="fComment">Коментар (привід, кольори, бюджет)</label>
+          </div>
+          <button type="submit" class="btn btn-dark form-submit" data-ripple=""><span>Надіслати заявку</span></button>
+          <p class="form-note">Натискаючи кнопку, ви погоджуєтесь з обробкою персональних даних відповідно до нашої політики конфіденційності.</p>
+        </form>
+
+        <div class="success-message" id="successMessage">
+          <div class="success-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+          <h3>Заявку надіслано!</h3>
+          <p>Дякуємо! Наш флорист зв'яжеться з вами протягом 15 хвилин, щоб обговорити деталі вашого букета.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACTS
+     ============================================================ -->
+<section class="contacts" id="contacts" aria-label="Контакти">
+  <div class="container">
+    <div class="section-head reveal in">
+      <p class="eyebrow">На зв'язку</p>
+      <h2>Контакти студії</h2>
+    </div>
+
+    <div class="contacts-grid">
+      <div class="contact-card reveal in" style="--i:0">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 5.5 7 2 12 2C17 2 21 5.5 21 10Z" stroke="currentColor" stroke-width="1.6"></path><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1.6"></circle></svg></div>
+        <h4>Адреса студії</h4>
+        <div class="val">м. Одеса, вул. Дерибасівська, 14</div>
+      </div>
+      <div class="contact-card reveal in" style="--i:1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4H9L11 9L8.5 10.5C9.5 12.5 11.5 14.5 13.5 15.5L15 13L20 15V19C20 20.1 19.1 21 18 21C9.7 21 3 14.3 3 6C3 4.9 3.9 4 5 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></div>
+        <h4>Телефон</h4>
+        <div class="val">+38 (050) 123-45-67</div>
+      </div>
+      <div class="contact-card reveal in" style="--i:2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"></rect><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg></div>
+        <h4>Instagram</h4>
+        <div class="val">@vesna.flowers</div>
+      </div>
+      <div class="contact-card reveal in" style="--i:3">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M21 4L2 12L9 14M21 4L17 21L9 14M21 4L9 14" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></div>
+        <h4>Telegram</h4>
+        <div class="val">@vesna_flowers_od</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="file:///C:/Users/rozaq/Downloads/vesna.html#top" class="logo">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C12 2 9 5 9 8C9 9.65685 10.3431 11 12 11C13.6569 11 15 9.65685 15 8C15 5 12 2 12 2Z" fill="currentColor"></path>
+            <path d="M12 22C12 22 9 19 9 16C9 14.3431 10.3431 13 12 13C13.6569 13 15 14.3431 15 16C15 19 12 22 12 22Z" fill="currentColor"></path>
+            <path d="M2 12C2 12 5 9 8 9C9.65685 9 11 10.3431 11 12C11 13.6569 9.65685 15 8 15C5 15 2 12 2 12Z" fill="currentColor"></path>
+            <path d="M22 12C22 12 19 9 16 9C14.3431 9 13 10.3431 13 12C13 13.6569 14.3431 15 16 15C19 15 22 12 22 12Z" fill="currentColor"></path>
+          </svg>
+          VESNA
+        </a>
+        <p>Преміальна флористична студія в Одесі. Створюємо букети-враження для миттєвостей, які варто підкреслити.</p>
+        <div class="footer-social">
+          <a href="file:///C:/Users/rozaq/Downloads/vesna.html#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"></rect><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg></a>
+          <a href="file:///C:/Users/rozaq/Downloads/vesna.html#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none"><path d="M21 4L2 12L9 14M21 4L17 21L9 14M21 4L9 14" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></a>
+          <a href="file:///C:/Users/rozaq/Downloads/vesna.html#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none"><path d="M14 9H17V6H14C12.3 6 11 7.3 11 9V11H9V14H11V21H14V14H17L17.5 11H14V9.5C14 9.2 14.2 9 14 9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Навігація</h5>
+        <ul>
+          <li><a href="file:///C:/Users/rozaq/Downloads/vesna.html#about">Про нас</a></li>
+          <li><a href="file:///C:/Users/rozaq/Downloads/vesna.html#services">Послуги</a></li>
+          <li><a href="file:///C:/Users/rozaq/Downloads/vesna.html#gallery">Галерея</a></li>
+          <li><a href="file:///C:/Users/rozaq/Downloads/vesna.html#reviews">Відгуки</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Послуги</h5>
+        <ul>
+          <li><a href="file:///C:/Users/rozaq/Downloads/vesna.html#services">Авторські букети</a></li>
+          <li><a href="file:///C:/Users/rozaq/Downloads/vesna.html#services">Доставка квітів</a></li>
+          <li><a href="file:///C:/Users/rozaq/Downloads/vesna.html#services">Весільна флористика</a></li>
+          <li><a href="file:///C:/Users/rozaq/Downloads/vesna.html#services">Квіткова підписка</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Контакти</h5>
+        <ul>
+          <li><a href="tel:+380501234567">+38 (050) 123-45-67</a></li>
+          <li><a href="file:///C:/Users/rozaq/Downloads/vesna.html#contacts">м. Одеса, вул. Дерибасівська, 14</a></li>
+          <li><a href="file:///C:/Users/rozaq/Downloads/vesna.html#order">Залишити заявку</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 VESNA. Усі права захищено.</span>
+      <div class="footer-legal">
+        <a href="file:///C:/Users/rozaq/Downloads/vesna.html#">Політика конфіденційності</a>
+        <a href="file:///C:/Users/rozaq/Downloads/vesna.html#">Публічна оферта</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top button -->
+<button class="back-to-top" id="backToTop" aria-label="Повернутись наверх">
+  <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M12 5L5 12M12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+
+</main>
+
+<script>
+/* ============================================================
+   VESNA — JavaScript: анімації, інтерактивність, валідація
+   ============================================================ */
+(function(){
+  'use strict';
+
+  /* ---------- Custom cursor ---------- */
+  const cursorDot = document.getElementById('cursorDot');
+  if (cursorDot && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    window.addEventListener('mousemove', e=>{
+      cursorDot.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
+    });
+    const hoverables = document.querySelectorAll('a, button, .service-card, .masonry-item, .why-card, .contact-card, .value-item');
+    hoverables.forEach(el=>{
+      el.addEventListener('mouseenter', ()=> cursorDot.classList.add('hovering'));
+      el.addEventListener('mouseleave', ()=> cursorDot.classList.remove('hovering'));
+    });
+  }
+
+  /* ---------- Header scroll state ---------- */
+  const header = document.getElementById('siteHeader');
+  const backToTop = document.getElementById('backToTop');
+  function onScroll(){
+    const scrolled = window.scrollY > 60;
+    header.classList.toggle('scrolled', scrolled);
+    backToTop.classList.toggle('show', window.scrollY > 700);
+
+    /* Hero parallax: background moves slower than scroll, decorative svgs drift */
+    const heroBg = document.getElementById('heroBg');
+    if (heroBg){
+      const y = window.scrollY;
+      if (y < window.innerHeight){
+        heroBg.style.transform = `translateY(${y * 0.35}px)`;
+      }
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  backToTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+  /* ---------- Mobile nav toggle ---------- */
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', ()=>{
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click', ()=>{
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', false);
+    });
+  });
+
+  /* ---------- Reveal-on-scroll (fade-in / slide-up / left / right) ---------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion){
+    revealEls.forEach(el=> el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if (entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(el=> io.observe(el));
+  }
+
+  /* ---------- Animated counters (stats section) ---------- */
+  const counters = document.querySelectorAll('[data-count]');
+  function animateCounter(el){
+    const target = parseInt(el.getAttribute('data-count'), 10);
+    const duration = 1600;
+    const start = performance.now();
+    function tick(now){
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); /* ease-out cubic */
+      const value = Math.floor(eased * target);
+      el.textContent = value.toLocaleString('uk-UA');
+      if (progress < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toLocaleString('uk-UA');
+    }
+    requestAnimationFrame(tick);
+  }
+  if (counters.length){
+    const counterIO = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if (entry.isIntersecting){
+          animateCounter(entry.target);
+          counterIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(c=> counterIO.observe(c));
+  }
+
+  /* ---------- Ripple effect on buttons ---------- */
+  document.querySelectorAll('[data-ripple]').forEach(btn=>{
+    btn.addEventListener('click', function(e){
+      const rect = btn.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      const size = Math.max(rect.width, rect.height) * 1.4;
+      ripple.className = 'ripple';
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+      btn.appendChild(ripple);
+      setTimeout(()=> ripple.remove(), 700);
+    });
+  });
+
+  /* ---------- Floating petals background ---------- */
+  const petalsField = document.getElementById('petalsField');
+  if (petalsField && !reduceMotion){
+    const PETAL_COUNT = matchMedia('(max-width:768px)').matches ? 9 : 16;
+    const colors = ['#E8C4C0', '#D9A6A1', '#FBF8F3', '#D4B679'];
+    for (let i=0; i<PETAL_COUNT; i++){
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      const size = 8 + Math.random() * 14;
+      const left = Math.random() * 100;
+      const duration = 14 + Math.random() * 16;
+      const delay = Math.random() * -30;
+      const color = colors[Math.floor(Math.random()*colors.length)];
+      petal.style.left = left + 'vw';
+      petal.style.width = size + 'px';
+      petal.style.height = size * 0.8 + 'px';
+      petal.style.background = color;
+      petal.style.borderRadius = '0 50% 50% 50%';
+      petal.style.animationDuration = duration + 's';
+      petal.style.animationDelay = delay + 's';
+      petalsField.appendChild(petal);
+    }
+  }
+
+  /* ---------- Testimonials slider ---------- */
+  const slides = document.querySelectorAll('.t-slide');
+  const dotsWrap = document.getElementById('sliderDots');
+  let activeSlide = 0;
+  let sliderTimer;
+
+  slides.forEach((_, i)=>{
+    const dot = document.createElement('button');
+    dot.setAttribute('aria-label', `Відгук ${i+1}`);
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', ()=> goToSlide(i));
+    dotsWrap.appendChild(dot);
+  });
+  const dots = dotsWrap.querySelectorAll('button');
+
+  function goToSlide(index){
+    slides[activeSlide].classList.remove('active');
+    dots[activeSlide].classList.remove('active');
+    activeSlide = (index + slides.length) % slides.length;
+    slides[activeSlide].classList.add('active');
+    dots[activeSlide].classList.add('active');
+    resetSliderTimer();
+  }
+  function resetSliderTimer(){
+    clearInterval(sliderTimer);
+    sliderTimer = setInterval(()=> goToSlide(activeSlide + 1), 6000);
+  }
+  document.getElementById('nextSlide').addEventListener('click', ()=> goToSlide(activeSlide + 1));
+  document.getElementById('prevSlide').addEventListener('click', ()=> goToSlide(activeSlide - 1));
+  resetSliderTimer();
+
+  /* ---------- Order form validation + success message ---------- */
+  const form = document.getElementById('orderForm');
+  const successMessage = document.getElementById('successMessage');
+
+  function setFieldError(field, hasError){
+    field.closest('.field').classList.toggle('error', hasError);
+  }
+
+  function validateForm(){
+    let valid = true;
+    const name = form.querySelector('#fName');
+    const phone = form.querySelector('#fPhone');
+
+    const nameValid = name.value.trim().length >= 2;
+    setFieldError(name, !nameValid);
+    if (!nameValid) valid = false;
+
+    const phonePattern = /^[\d\s\+\-\(\)]{7,}$/;
+    const phoneValid = phonePattern.test(phone.value.trim());
+    setFieldError(phone, !phoneValid);
+    if (!phoneValid) valid = false;
+
+    return valid;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    const submitBtn = form.querySelector('.form-submit span');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Надсилаємо...';
+
+    /* Simulate sending (no backend attached — front-end only demo) */
+    setTimeout(()=>{
+      successMessage.classList.add('show');
+      form.reset();
+      submitBtn.textContent = originalText;
+      form.querySelectorAll('.field').forEach(f=> f.classList.remove('error'));
+
+      setTimeout(()=> successMessage.classList.remove('show'), 5000);
+    }, 900);
+  });
+
+  /* Clear field error state on input */
+  form.querySelectorAll('input, textarea').forEach(field=>{
+    field.addEventListener('input', ()=> field.closest('.field').classList.remove('error'));
+  });
+
+  /* ---------- Smooth scroll for in-page anchors ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+    anchor.addEventListener('click', function(e){
+      const targetId = this.getAttribute('href');
+      if (targetId.length > 1){
+        const target = document.querySelector(targetId);
+        if (target){
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+})();
+</script>
+
+
+
+</body></html>
